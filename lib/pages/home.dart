@@ -11,6 +11,12 @@ class MyHomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(catalogProvider, (previous, next) {
+      if (next.hasValue) {
+        ref.read(gameProvider.notifier).hitPlayer1(10);
+      }
+    });
+
     final catalog = ref.watch(catalogProvider);
     final game = ref.watch(gameProvider);
 
@@ -23,12 +29,14 @@ class MyHomePage extends ConsumerWidget {
             mainAxisAlignment: .center,
             children: [
               Text(
-                'MMI Battler ${"test"}',
+                'MMI Battler ${game.player1.hp}',
                 style: TextStyle(fontSize: 128, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  ref.read(gameProvider.notifier).hitPlayer1(10);
+                },
                 child: const Text(
                   'Jouer contre un ordinateur',
                   style: TextStyle(fontSize: 32),
