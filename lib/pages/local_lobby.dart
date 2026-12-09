@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import './game.dart';
+
 class LocalLobbyPage extends StatefulWidget {
   const LocalLobbyPage({super.key});
 
   @override
-  State<LocalLobbyPage> createState() => _LobbyPageState();
+  State<LocalLobbyPage> createState() => LocalLobbyPageState();
 }
 
-class _LobbyPageState extends State<LocalLobbyPage> {
+class LocalLobbyPageState extends State<LocalLobbyPage> {
   // Placeholder du code de la partie (à remplacer par un vrai code plus tard)
   final String code = 'XXXX';
   bool ready = false;
@@ -41,7 +43,16 @@ class _LobbyPageState extends State<LocalLobbyPage> {
             const SizedBox(height: 16),
             ElevatedButton(
               // Désactivé tant que le joueur n'est pas prêt
-              onPressed: ready ? () {} : null,
+              onPressed: ready
+                  ? () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const Game(),
+                        ),
+                      );
+                    }
+                  : null,
               child: const Text('Lancer', style: TextStyle(fontSize: 32)),
             ),
           ],
