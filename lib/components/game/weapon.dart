@@ -1,0 +1,1 @@
+// #TODO - affichage solo de la carte (et de son gear)
