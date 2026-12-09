@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mmi_battler/stores/models/weapon.dart';
 
 class LocalLobbyPage extends StatefulWidget {
   const LocalLobbyPage({super.key});
