@@ -1,16 +1,62 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mmi_battler/stores/models/game_state.dart';
+import 'package:mmi_battler/stores/models/player.dart';
+import 'package:mmi_battler/stores/models/player_board.dart';
+import 'package:mmi_battler/stores/models/weapon.dart';
 
-class GameNotifier extends Notifier<int> {
+class GameNotifier extends Notifier<GameState> {
   @override
-  int build() => 0;
+  GameState build() => GameState(
+    player1: Player(
+      pseudo: 'Dimitri',
+      playerBoard: PlayerBoard(
+        weapons: <Weapon>[
+          Weapon(id: 0, name: 'name', matchup: [1], rarity: 1),
+        ],
+      ),
+    ),
+    player2: Player(
+      pseudo: 'Dimitri',
+      playerBoard: PlayerBoard(
+        weapons: <Weapon>[
+          Weapon(id: 0, name: 'name', matchup: [1], rarity: 1),
+        ],
+      ),
+    ),
+  );
 
-  void add(int points) {
-    state = state + points;
+  void choiceValidate() {
+    state = state.copyWith(status: GameStateStatus.placing);
   }
 
-  void reset() {
-    state = 0;
+  void placementValidate() {
+    state = state.copyWith(status: GameStateStatus.waiting);
+  }
+
+  void playerReady() {
+    state = state.copyWith(status: GameStateStatus.fighting);
+  }
+
+  void fightEnd() {
+    state = state.copyWith(
+      round: state.round + 1,
+      status: GameStateStatus.choosing,
+    );
+  }
+
+  void hitPlayer1(int damage) {
+    state = state.copyWith(
+      player1: state.player1.copyWith(hp: state.player1.hp - damage),
+    );
+  }
+
+  void hitPlayer2(int damage) {
+    state = state.copyWith(
+      player2: state.player2.copyWith(hp: state.player2.hp - damage),
+    );
   }
 }
 
-final gameProvider = NotifierProvider<GameNotifier, int>(GameNotifier.new);
+final gameProvider = NotifierProvider<GameNotifier, GameState>(
+  GameNotifier.new,
+);
