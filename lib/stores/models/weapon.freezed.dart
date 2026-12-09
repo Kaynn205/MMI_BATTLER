@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'card.dart';
+part of 'weapon.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -14,51 +14,51 @@ part of 'card.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$Card implements DiagnosticableTreeMixin {
+mixin _$Weapon implements DiagnosticableTreeMixin {
 
  int get id; String get name; List<int> get matchup; int get rarity;
-/// Create a copy of Card
+/// Create a copy of Weapon
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$CardCopyWith<Card> get copyWith => _$CardCopyWithImpl<Card>(this as Card, _$identity);
+$WeaponCopyWith<Weapon> get copyWith => _$WeaponCopyWithImpl<Weapon>(this as Weapon, _$identity);
 
-  /// Serializes this Card to a JSON map.
+  /// Serializes this Weapon to a JSON map.
   Map<String, dynamic> toJson();
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  final _this = this as Card;
+  final _this = this as Weapon;
   properties
-    ..add(DiagnosticsProperty('type', 'Card'))
+    ..add(DiagnosticsProperty('type', 'Weapon'))
     ..add(DiagnosticsProperty('id', _this.id))..add(DiagnosticsProperty('name', _this.name))..add(DiagnosticsProperty('matchup', _this.matchup))..add(DiagnosticsProperty('rarity', _this.rarity));
 }
 
 @override
 bool operator ==(Object other) {
-  final _this = this as Card;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Card&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.matchup, _this.matchup)&&(identical(other.rarity, _this.rarity) || other.rarity == _this.rarity));
+  final _this = this as Weapon;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Weapon&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.matchup, _this.matchup)&&(identical(other.rarity, _this.rarity) || other.rarity == _this.rarity));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-  final _this = this as Card;
+  final _this = this as Weapon;
   return Object.hash(runtimeType,_this.id,_this.name,const DeepCollectionEquality().hash(_this.matchup),_this.rarity);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  final _this = this as Card;
-  return 'Card(id: ${_this.id}, name: ${_this.name}, matchup: ${_this.matchup}, rarity: ${_this.rarity})';
+  final _this = this as Weapon;
+  return 'Weapon(id: ${_this.id}, name: ${_this.name}, matchup: ${_this.matchup}, rarity: ${_this.rarity})';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $CardCopyWith<$Res>  {
-  factory $CardCopyWith(Card value, $Res Function(Card) _then) = _$CardCopyWithImpl;
+abstract mixin class $WeaponCopyWith<$Res>  {
+  factory $WeaponCopyWith(Weapon value, $Res Function(Weapon) _then) = _$WeaponCopyWithImpl;
 @useResult
 $Res call({
  int id, String name, List<int> matchup, int rarity
@@ -69,17 +69,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$CardCopyWithImpl<$Res>
-    implements $CardCopyWith<$Res> {
-  _$CardCopyWithImpl(this._self, this._then);
+class _$WeaponCopyWithImpl<$Res>
+    implements $WeaponCopyWith<$Res> {
+  _$WeaponCopyWithImpl(this._self, this._then);
 
-  final Card _self;
-  final $Res Function(Card) _then;
+  final Weapon _self;
+  final $Res Function(Weapon) _then;
 
-/// Create a copy of Card
+/// Create a copy of Weapon
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? matchup = null,Object? rarity = null,}) {
-  return _then(Card(
+  return _then(Weapon(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,matchup: null == matchup ? _self.matchup : matchup // ignore: cast_nullable_to_non_nullable
@@ -91,8 +91,8 @@ as int,
 }
 
 
-/// Adds pattern-matching-related methods to [Card].
-extension CardPatterns on Card {
+/// Adds pattern-matching-related methods to [Weapon].
+extension WeaponPatterns on Weapon {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -105,10 +105,10 @@ extension CardPatterns on Card {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Card value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Weapon value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _Card() when $default != null:
+case _Weapon() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -127,10 +127,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Card value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Weapon value)  $default,){
 final _that = this;
 switch (_that) {
-case _Card():
+case _Weapon():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -148,10 +148,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Card value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Weapon value)?  $default,){
 final _that = this;
 switch (_that) {
-case _Card() when $default != null:
+case _Weapon() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -171,7 +171,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  List<int> matchup,  int rarity)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _Card() when $default != null:
+case _Weapon() when $default != null:
 return $default(_that.id,_that.name,_that.matchup,_that.rarity);case _:
   return orElse();
 
@@ -192,7 +192,7 @@ return $default(_that.id,_that.name,_that.matchup,_that.rarity);case _:
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  List<int> matchup,  int rarity)  $default,) {final _that = this;
 switch (_that) {
-case _Card():
+case _Weapon():
 return $default(_that.id,_that.name,_that.matchup,_that.rarity);case _:
   throw StateError('Unexpected subclass');
 
@@ -212,7 +212,7 @@ return $default(_that.id,_that.name,_that.matchup,_that.rarity);case _:
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  List<int> matchup,  int rarity)?  $default,) {final _that = this;
 switch (_that) {
-case _Card() when $default != null:
+case _Weapon() when $default != null:
 return $default(_that.id,_that.name,_that.matchup,_that.rarity);case _:
   return null;
 
@@ -224,9 +224,9 @@ return $default(_that.id,_that.name,_that.matchup,_that.rarity);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _Card with DiagnosticableTreeMixin implements Card {
-  const _Card({required this.id, required this.name, required  List<int> matchup, required this.rarity}): _matchup = matchup;
-  factory _Card.fromJson(Map<String, dynamic> json) => _$CardFromJson(json);
+class _Weapon with DiagnosticableTreeMixin implements Weapon {
+  const _Weapon({required this.id, required this.name, required  List<int> matchup, required this.rarity}): _matchup = matchup;
+  factory _Weapon.fromJson(Map<String, dynamic> json) => _$WeaponFromJson(json);
 
 @override final  int id;
 @override final  String name;
@@ -239,26 +239,26 @@ class _Card with DiagnosticableTreeMixin implements Card {
 
 @override final  int rarity;
 
-/// Create a copy of Card
+/// Create a copy of Weapon
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$CardCopyWith<_Card> get copyWith => __$CardCopyWithImpl<_Card>(this, _$identity);
+_$WeaponCopyWith<_Weapon> get copyWith => __$WeaponCopyWithImpl<_Weapon>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$CardToJson(this, );
+  return _$WeaponToJson(this, );
 }
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     properties
-    ..add(DiagnosticsProperty('type', 'Card'))
+    ..add(DiagnosticsProperty('type', 'Weapon'))
     ..add(DiagnosticsProperty('id', id))..add(DiagnosticsProperty('name', name))..add(DiagnosticsProperty('matchup', matchup))..add(DiagnosticsProperty('rarity', rarity));
 }
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Card&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.matchup, _matchup)&&(identical(other.rarity, rarity) || other.rarity == rarity));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Weapon&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.matchup, _matchup)&&(identical(other.rarity, rarity) || other.rarity == rarity));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -269,15 +269,15 @@ int get hashCode {
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'Card(id: $id, name: $name, matchup: $matchup, rarity: $rarity)';
+    return 'Weapon(id: $id, name: $name, matchup: $matchup, rarity: $rarity)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$CardCopyWith<$Res> implements $CardCopyWith<$Res> {
-  factory _$CardCopyWith(_Card value, $Res Function(_Card) _then) = __$CardCopyWithImpl;
+abstract mixin class _$WeaponCopyWith<$Res> implements $WeaponCopyWith<$Res> {
+  factory _$WeaponCopyWith(_Weapon value, $Res Function(_Weapon) _then) = __$WeaponCopyWithImpl;
 @override @useResult
 $Res call({
  int id, String name, List<int> matchup, int rarity
@@ -288,17 +288,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$CardCopyWithImpl<$Res>
-    implements _$CardCopyWith<$Res> {
-  __$CardCopyWithImpl(this._self, this._then);
+class __$WeaponCopyWithImpl<$Res>
+    implements _$WeaponCopyWith<$Res> {
+  __$WeaponCopyWithImpl(this._self, this._then);
 
-  final _Card _self;
-  final $Res Function(_Card) _then;
+  final _Weapon _self;
+  final $Res Function(_Weapon) _then;
 
-/// Create a copy of Card
+/// Create a copy of Weapon
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? matchup = null,Object? rarity = null,}) {
-  return _then(_Card(
+  return _then(_Weapon(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,matchup: null == matchup ? _self._matchup : matchup // ignore: cast_nullable_to_non_nullable

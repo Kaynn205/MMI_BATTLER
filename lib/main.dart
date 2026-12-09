@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' hide Card;
 import 'package:mmi_battler/stores/models/card.dart';
+import 'package:mmi_battler/stores/models/weapon.dart';
 
 import './pages/home.dart';
 
@@ -12,10 +13,10 @@ Future<void> main() async {
 
   final raw = await rootBundle.loadString('assets/data/cards.json');
   final cards = (jsonDecode(raw) as List)
-      .map((e) => Card.fromJson(e as Map<String, dynamic>))
+      .map((e) => Weapon.fromJson(e as Map<String, dynamic>))
       .toList();
 
-  debugPrint('${cards}');
+  debugPrint('${cards.first}');
 
   runApp(const ProviderScope(child: MyApp()));
 }

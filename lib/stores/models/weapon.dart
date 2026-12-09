@@ -1,17 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'card.freezed.dart';
-part 'card.g.dart';
+part 'weapon.freezed.dart';
+part 'weapon.g.dart';
 
 @freezed
-abstract class Card with _$Card {
-  const factory Card({
+abstract class Weapon with _$Weapon {
+  const factory Weapon({
     required int id,
     required String name,
     required List<int> matchup,
     required int rarity,
-  }) = _Card;
+  }) = _Weapon;
 
-  factory Card.fromJson(Map<String, dynamic> json) => _$CardFromJson(json);
+  factory Weapon.fromJson(Map<String, dynamic> json) => _$WeaponFromJson(json);
 }
