@@ -17,7 +17,7 @@ class PlayerBoard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: List.generate(
             player.playerBoard.weapons.length,
-            (index) => Weapon(number: index + 1),
+            (index) => Weapon(name: player.playerBoard.weapons[index].name),
           ),
         ),
       ),

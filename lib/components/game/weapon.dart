@@ -2,9 +2,9 @@
 import 'package:material_ui/material_ui.dart';
 
 class Weapon extends StatelessWidget {
-  final int number;
+  final String name;
 
-  const Weapon({super.key, required this.number});
+  const Weapon({super.key, required this.name});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class Weapon extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          'Weapon $number',
+          name,
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,

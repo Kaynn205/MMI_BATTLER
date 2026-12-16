@@ -8,10 +8,17 @@ class GameNotifier extends Notifier<GameState> {
   @override
   GameState build() => GameState(
     player1: Player(
-      pseudo: 'Dimitri',
+      pseudo: 'Resnov',
       playerBoard: PlayerBoard(
         weapons: <Weapon>[
-          Weapon(id: 0, name: 'Pierre', matchup: [1], rarity: 1),
+          //données de test
+          Weapon(id: 0, name: 'Pierre', matchup: [2], rarity: 0),
+          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
+          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
+          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
+          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
+          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
+          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
         ],
       ),
     ),
@@ -19,7 +26,14 @@ class GameNotifier extends Notifier<GameState> {
       pseudo: 'Dimitri',
       playerBoard: PlayerBoard(
         weapons: <Weapon>[
-          Weapon(id: 0, name: 'Feuille', matchup: [1], rarity: 1),
+          //données de test
+          Weapon(id: 0, name: 'Feuille', matchup: [2], rarity: 0),
+          Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
+          Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
+          Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
+          Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
+          Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
+          Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
         ],
       ),
     ),
