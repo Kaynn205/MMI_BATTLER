@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mmi_battler/stores/models/player.dart';
 
 import 'weapon.dart';
 
 class PlayerBoard extends StatelessWidget {
-  const PlayerBoard({super.key});
+  const PlayerBoard({super.key, required this.player});
+  final Player player;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,10 @@ class PlayerBoard extends StatelessWidget {
       child: Center(
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          children: List.generate(7, (index) => Weapon(number: index + 1)),
+          children: List.generate(
+            player.playerBoard.weapons.length,
+            (index) => Weapon(number: index + 1),
+          ),
         ),
       ),
     );
