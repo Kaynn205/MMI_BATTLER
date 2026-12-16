@@ -14,9 +14,9 @@ class GameNotifier extends Notifier<GameState> {
           //données de test
           Weapon(id: 0, name: 'Pierre', matchup: [2], rarity: 0),
           Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
-          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
-          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
-          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
+          Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
+          Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
+          Weapon(id: 0, name: 'Pierre', matchup: [2], rarity: 0),
           Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
           Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
         ],
@@ -27,7 +27,7 @@ class GameNotifier extends Notifier<GameState> {
       playerBoard: PlayerBoard(
         weapons: <Weapon>[
           //données de test
-          Weapon(id: 0, name: 'Feuille', matchup: [2], rarity: 0),
+          Weapon(id: 1, name: 'Feuille', matchup: [0], rarity: 0),
           Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
           Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
           Weapon(id: 2, name: 'Ciseaux', matchup: [1], rarity: 0),
@@ -71,33 +71,25 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   List<bool?> calculateMatchup(Player player1, Player player2) {
-    final player1Weapons = player1.playerBoard.weapons;
-    final player2Weapons = player2.playerBoard.weapons;
-    List<bool?> matchupList = [];
-    if (player1Weapons.length != player2Weapons.length) {
-      return [];
-    }
+    final w1 = player1.playerBoard.weapons;
+    final w2 = player2.playerBoard.weapons;
 
-    for (var player1Weapon in player1Weapons) {
-      int nbWinPlayer1 = 0;
-      int nbWinPlayer2 = 0;
-      for (var matchup in player1Weapon.matchup) {
-        for (var player2Weapon in player2Weapons) {
-          if (matchup == player2Weapon.id) {
-            nbWinPlayer1 += 1;
-          }
-        }
-      }
-      if (nbWinPlayer1 == nbWinPlayer2) {
-        matchupList.add(null);
+    if (w1.length != w2.length) return [];
+
+    final results = <bool?>[];
+
+    for (var i = 0; i < w1.length; i++) {
+      final p1Wins = w1[i].matchup.contains(w2[i].id);
+      final p2Wins = w2[i].matchup.contains(w1[i].id);
+
+      if (p1Wins == p2Wins) {
+        results.add(null);
       } else {
-        matchupList.add(nbWinPlayer1 > nbWinPlayer2);
+        results.add(p1Wins);
       }
     }
 
-    for (var i = 0; i < player1Weapons.length; i++) {}
-
-    return matchupList;
+    return results;
   }
 }
 

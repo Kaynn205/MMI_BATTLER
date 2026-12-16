@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mmi_battler/stores/models/player.dart';
 
 class NoMansLand extends StatelessWidget {
-  const NoMansLand({super.key});
+  final List<bool?> matchupList;
+  const NoMansLand({super.key, required this.matchupList});
 
   @override
   Widget build(BuildContext context) {
     // Tableau de test : true, false ou null
-    final List<bool?> results = [true, false, null, true, false, null, null];
 
     return Container(
       width: double.infinity,
@@ -15,7 +14,7 @@ class NoMansLand extends StatelessWidget {
       child: Center(
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          children: results.map((result) {
+          children: matchupList.map((result) {
             IconData icon;
             Color color;
             if (result == true) {

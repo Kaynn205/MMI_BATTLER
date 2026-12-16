@@ -20,9 +20,12 @@ class Game extends ConsumerWidget {
 
     final catalog = ref.watch(catalogProvider);
     final game = ref.watch(gameProvider);
+    final gameFunc = ref.watch(gameProvider.notifier);
 
     final player1 = game.player1;
     final player2 = game.player2;
+
+    final matchupList = gameFunc.calculateMatchup(player1, player2);
 
     return catalog.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -34,7 +37,7 @@ class Game extends ConsumerWidget {
             Expanded(flex: 4, child: PlayerBoard(player: player1)),
 
             // Zone centrale
-            Expanded(flex: 2, child: NoMansLand()),
+            Expanded(flex: 2, child: NoMansLand(matchupList: matchupList)),
 
             // Plateau du joueur 2 (bas)
             Expanded(flex: 4, child: PlayerBoard(player: player2)),
