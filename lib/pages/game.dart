@@ -1,25 +1,45 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mmi_battler/stores/profiders/game_provider.dart';
 
 import '../components/game/player_board.dart';
 import '../components/game/no_mans_land.dart';
 
-class Game extends StatelessWidget {
+import 'package:mmi_battler/stores/profiders/catalog_profider.dart';
+
+class Game extends ConsumerWidget {
   const Game({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: const [
-          // Plateau du joueur 1 (haut)
-          Expanded(flex: 4 , child: PlayerBoard()),
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(catalogProvider, (previous, next) {
+      if (next.hasValue) {
+        ref.read(gameProvider.notifier).hitPlayer1(10);
+      }
+    });
 
-          // Zone centrale
-          Expanded(flex: 2, child: NoMansLand()),
+    final catalog = ref.watch(catalogProvider);
+    final game = ref.watch(gameProvider);
 
-          // Plateau du joueur 2 (bas)
-          Expanded(flex: 4, child: PlayerBoard()),
-        ],
+    final player1 = game.player1;
+    final player2 = game.player2;
+
+    return catalog.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (err, stack) => Center(child: Text('Erreur : $err')),
+      data: (weapons) => Scaffold(
+        body: Column(
+          children: [
+            // Plateau du joueur 1 (haut)
+            Expanded(flex: 4, child: PlayerBoard(player: player1)),
+
+            // Zone centrale
+            Expanded(flex: 2, child: NoMansLand()),
+
+            // Plateau du joueur 2 (bas)
+            Expanded(flex: 4, child: PlayerBoard(player: player2)),
+          ],
+        ),
       ),
     );
   }

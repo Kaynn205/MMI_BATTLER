@@ -11,7 +11,7 @@ class GameNotifier extends Notifier<GameState> {
       pseudo: 'Dimitri',
       playerBoard: PlayerBoard(
         weapons: <Weapon>[
-          Weapon(id: 0, name: 'name', matchup: [1], rarity: 1),
+          Weapon(id: 0, name: 'Pierre', matchup: [1], rarity: 1),
         ],
       ),
     ),
@@ -19,7 +19,7 @@ class GameNotifier extends Notifier<GameState> {
       pseudo: 'Dimitri',
       playerBoard: PlayerBoard(
         weapons: <Weapon>[
-          Weapon(id: 0, name: 'name', matchup: [1], rarity: 1),
+          Weapon(id: 0, name: 'Feuille', matchup: [1], rarity: 1),
         ],
       ),
     ),
