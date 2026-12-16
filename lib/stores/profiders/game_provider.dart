@@ -69,6 +69,36 @@ class GameNotifier extends Notifier<GameState> {
       player2: state.player2.copyWith(hp: state.player2.hp - damage),
     );
   }
+
+  List<bool?> calculateMatchup(Player player1, Player player2) {
+    final player1Weapons = player1.playerBoard.weapons;
+    final player2Weapons = player2.playerBoard.weapons;
+    List<bool?> matchupList = [];
+    if (player1Weapons.length != player2Weapons.length) {
+      return [];
+    }
+
+    for (var player1Weapon in player1Weapons) {
+      int nbWinPlayer1 = 0;
+      int nbWinPlayer2 = 0;
+      for (var matchup in player1Weapon.matchup) {
+        for (var player2Weapon in player2Weapons) {
+          if (matchup == player2Weapon.id) {
+            nbWinPlayer1 += 1;
+          }
+        }
+      }
+      if (nbWinPlayer1 == nbWinPlayer2) {
+        matchupList.add(null);
+      } else {
+        matchupList.add(nbWinPlayer1 > nbWinPlayer2);
+      }
+    }
+
+    for (var i = 0; i < player1Weapons.length; i++) {}
+
+    return matchupList;
+  }
 }
 
 final gameProvider = NotifierProvider<GameNotifier, GameState>(
