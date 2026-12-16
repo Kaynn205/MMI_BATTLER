@@ -31,16 +31,44 @@ class Game extends ConsumerWidget {
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (err, stack) => Center(child: Text('Erreur : $err')),
       data: (weapons) => Scaffold(
-        body: Column(
+        body: Stack(
           children: [
-            // Plateau du joueur 1 (haut)
-            Expanded(flex: 4, child: PlayerBoard(player: player1)),
+            // Ton jeu
+            Column(
+              children: [
+                Expanded(flex: 4, child: PlayerBoard(player: player1)),
 
-            // Zone centrale
-            Expanded(flex: 2, child: NoMansLand(matchupList: matchupList)),
+                // Zone centrale
+                Expanded(flex: 2, child: NoMansLand(matchupList: matchupList)),
 
-            // Plateau du joueur 2 (bas)
-            Expanded(flex: 4, child: PlayerBoard(player: player2)),
+                Expanded(flex: 4, child: PlayerBoard(player: player2)),
+              ],
+            ),
+
+            // Bouton sur le côté droit
+            Positioned(
+              //absolute
+              left: 10,
+              top: 200,
+              child: FloatingActionButton(
+                onPressed: () {
+                  print('Bouton cliqué');
+                },
+                child: const Icon(Icons.settings),
+              ),
+            ),
+
+            // Deuxième bouton
+            Positioned(
+              right: 10,
+              top: 200,
+              child: FloatingActionButton(
+                onPressed: () {
+                  print('Deuxième bouton cliqué');
+                },
+                child: const Icon(Icons.refresh),
+              ),
+            ),
           ],
         ),
       ),
