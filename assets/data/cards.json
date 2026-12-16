@@ -22,5 +22,13 @@
       1
     ],
     "rarity": 0
-  }
+  },
+  {
+    "id": 3,
+    "name": "Marteau",
+    "matchup": [
+      0,2
+    ],
+    "rarity": 1
+  } 
 ]
