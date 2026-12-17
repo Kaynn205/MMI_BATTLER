@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mmi_battler/stores/models/weapon.dart';
 import 'package:mmi_battler/stores/profiders/game_provider.dart';
 
 import '../components/game/player_board.dart';
@@ -17,6 +18,8 @@ class Game extends ConsumerWidget {
         ref.read(gameProvider.notifier).hitPlayer1(10);
       }
     });
+
+    final functionsGame = ref.read(gameProvider.notifier);
 
     final catalog = ref.watch(catalogProvider);
     final game = ref.watch(gameProvider);
@@ -37,7 +40,6 @@ class Game extends ConsumerWidget {
             Column(
               children: [
                 Expanded(flex: 4, child: PlayerBoard(player: player1)),
-
                 // Zone centrale
                 Expanded(flex: 2, child: NoMansLand(matchupList: matchupList)),
 
@@ -52,7 +54,9 @@ class Game extends ConsumerWidget {
               top: 200,
               child: FloatingActionButton(
                 onPressed: () {
-                  print('Bouton cliqué');
+                  game.player1.addWeapon(
+                    Weapon(id: 10, name: 'TEST', matchup: [5], rarity: 2),
+                  );
                 },
                 child: const Icon(Icons.settings),
               ),

@@ -225,8 +225,8 @@ return $default(_that.pseudo,_that.playerBoard,_that.hp);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _Player implements Player {
-  const _Player({required this.pseudo, required this.playerBoard, this.hp = 0});
+class _Player extends Player {
+  const _Player({required this.pseudo, required this.playerBoard, this.hp = 0}): super._();
   factory _Player.fromJson(Map<String, dynamic> json) => _$PlayerFromJson(json);
 
 @override final  String pseudo;
